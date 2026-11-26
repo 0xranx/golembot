@@ -15,7 +15,7 @@ const OPENCODE_PROVIDER_ENV: Record<string, string> = {
   openrouter: 'OPENROUTER_API_KEY',
   requesty: 'REQUESTY_API_KEY',
   opper: 'OPPER_API_KEY',
-  uberllm: 'UBERLLM_API_KEY',
+  martllm: 'MARTLLM_API_KEY',
   google: 'GOOGLE_GENERATIVE_AI_API_KEY',
   'amazon-bedrock': 'AWS_ACCESS_KEY_ID',
   mistral: 'MISTRAL_API_KEY',
@@ -26,7 +26,7 @@ const OPENCODE_PROVIDER_ENV: Record<string, string> = {
 // Providers OpenCode does not know from models.dev. They are written to opencode.json as custom
 // OpenAI-compatible providers (npm package + baseURL), see https://opencode.ai/docs/providers/#custom-provider
 const OPENCODE_CUSTOM_PROVIDERS: Record<string, { name: string; baseURL: string }> = {
-  uberllm: { name: 'UberLLM', baseURL: 'https://api.uberllm.dev/v1' },
+  martllm: { name: 'MartLLM', baseURL: 'https://api.martllm.com/v1' },
 };
 
 export function resolveOpenCodeEnv(model?: string, apiKey?: string): Record<string, string> {
@@ -495,13 +495,13 @@ export class OpenCodeEngine implements AgentEngine {
         /* fallback to CLI */
       }
     }
-    // UberLLM: public /v1/models, no auth needed (chat models only by default).
-    // IDs are returned with the `uberllm/` prefix so they can be passed to /model as-is.
-    if (provider === 'uberllm') {
+    // MartLLM: public /v1/models, no auth needed (chat models only by default).
+    // IDs are returned with the `martllm/` prefix so they can be passed to /model as-is.
+    if (provider === 'martllm') {
       try {
-        const resp = await fetch('https://api.uberllm.dev/v1/models', { signal: AbortSignal.timeout(10_000) });
+        const resp = await fetch('https://api.martllm.com/v1/models', { signal: AbortSignal.timeout(10_000) });
         const data = (await resp.json()) as { data?: Array<{ id: string; available?: boolean }> };
-        const ids = data.data?.filter((m) => m.available !== false).map((m) => `uberllm/${m.id}`);
+        const ids = data.data?.filter((m) => m.available !== false).map((m) => `martllm/${m.id}`);
         if (ids?.length) return ids.sort();
       } catch {
         /* fallback to CLI */

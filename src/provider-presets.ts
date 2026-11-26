@@ -76,12 +76,12 @@ export const providerPresets: ProviderPreset[] = [
     description: 'Opper EU-hosted AI gateway (700+ models). One base URL for OpenAI and Anthropic clients.',
   },
   {
-    name: 'uberllm',
-    displayName: 'UberLLM',
-    baseUrl: 'https://api.uberllm.dev/v1',
+    name: 'martllm',
+    displayName: 'MartLLM',
+    baseUrl: 'https://api.martllm.com/v1',
     defaultModel: 'anthropic/claude-sonnet-4.6',
-    apiKeyEnvVar: 'UBERLLM_API_KEY',
-    description: 'UberLLM gateway (OpenAI-compatible). Anthropic-compatible base: https://api.uberllm.dev.',
+    apiKeyEnvVar: 'MARTLLM_API_KEY',
+    description: 'MartLLM gateway (OpenAI-compatible). Anthropic-compatible base: https://api.martllm.com.',
   },
   {
     name: 'siliconflow',

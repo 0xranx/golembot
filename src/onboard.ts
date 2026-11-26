@@ -64,7 +64,7 @@ function detectEngineAuth(engine: string): { ok: boolean; detail: string } {
       'OPENROUTER_API_KEY',
       'REQUESTY_API_KEY',
       'OPPER_API_KEY',
-      'UBERLLM_API_KEY',
+      'MARTLLM_API_KEY',
     ];
     const found = keys.find((k) => !!process.env[k]);
     if (found) return { ok: true, detail: found };

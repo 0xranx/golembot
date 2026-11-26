@@ -969,9 +969,9 @@ describe('resolveOpenCodeEnv', () => {
     });
   });
 
-  it('uberllm model → UBERLLM_API_KEY', () => {
-    expect(resolveOpenCodeEnv('uberllm/deepseek/deepseek-v4.1-flash', 'ul-key')).toEqual({
-      UBERLLM_API_KEY: 'ul-key',
+  it('martllm model → MARTLLM_API_KEY', () => {
+    expect(resolveOpenCodeEnv('martllm/deepseek/deepseek-v4.1-flash', 'ul-key')).toEqual({
+      MARTLLM_API_KEY: 'ul-key',
     });
   });
 
@@ -1263,32 +1263,32 @@ describe('ensureOpenCodeConfig', () => {
     });
   });
 
-  it('registers a custom OpenAI-compatible provider block for uberllm model', async () => {
-    await ensureOpenCodeConfig(workspace, 'uberllm/deepseek/deepseek-v4.1-flash');
+  it('registers a custom OpenAI-compatible provider block for martllm model', async () => {
+    await ensureOpenCodeConfig(workspace, 'martllm/deepseek/deepseek-v4.1-flash');
 
     const raw = await readFile(join(workspace, 'opencode.json'), 'utf-8');
     const config = JSON.parse(raw);
-    expect(config.provider.uberllm).toEqual({
+    expect(config.provider.martllm).toEqual({
       npm: '@ai-sdk/openai-compatible',
-      name: 'UberLLM',
-      options: { apiKey: '{env:UBERLLM_API_KEY}', baseURL: 'https://api.uberllm.dev/v1' },
+      name: 'MartLLM',
+      options: { apiKey: '{env:MARTLLM_API_KEY}', baseURL: 'https://api.martllm.com/v1' },
       models: { 'deepseek/deepseek-v4.1-flash': {} },
     });
   });
 
-  it('writes provider.baseUrl into uberllm options.baseURL', async () => {
+  it('writes provider.baseUrl into martllm options.baseURL', async () => {
     await ensureOpenCodeConfig(
       workspace,
-      'uberllm/deepseek/deepseek-v4.1-flash',
+      'martllm/deepseek/deepseek-v4.1-flash',
       undefined,
-      'https://uberllm.example.com/v1',
+      'https://martllm.example.com/v1',
     );
 
     const raw = await readFile(join(workspace, 'opencode.json'), 'utf-8');
     const config = JSON.parse(raw);
-    expect(config.provider.uberllm.options).toEqual({
-      apiKey: '{env:UBERLLM_API_KEY}',
-      baseURL: 'https://uberllm.example.com/v1',
+    expect(config.provider.martllm.options).toEqual({
+      apiKey: '{env:MARTLLM_API_KEY}',
+      baseURL: 'https://martllm.example.com/v1',
     });
   });
 
@@ -2194,12 +2194,12 @@ describe('OpenCodeEngine.listModels opper', () => {
   });
 });
 
-describe('OpenCodeEngine.listModels uberllm', () => {
+describe('OpenCodeEngine.listModels martllm', () => {
   afterEach(() => {
     vi.restoreAllMocks();
   });
 
-  it('lists available chat models from the public UberLLM catalogue', async () => {
+  it('lists available chat models from the public MartLLM catalogue', async () => {
     const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
       new Response(
         JSON.stringify({
@@ -2214,10 +2214,10 @@ describe('OpenCodeEngine.listModels uberllm', () => {
 
     const engine = new OpenCodeEngine();
 
-    await expect(engine.listModels({ model: 'uberllm/deepseek/deepseek-v4.1-flash' })).resolves.toEqual([
-      'uberllm/anthropic/claude-sonnet-4.6',
-      'uberllm/deepseek/deepseek-v4.1-flash',
+    await expect(engine.listModels({ model: 'martllm/deepseek/deepseek-v4.1-flash' })).resolves.toEqual([
+      'martllm/anthropic/claude-sonnet-4.6',
+      'martllm/deepseek/deepseek-v4.1-flash',
     ]);
-    expect(fetchSpy.mock.calls[0][0]).toBe('https://api.uberllm.dev/v1/models');
+    expect(fetchSpy.mock.calls[0][0]).toBe('https://api.martllm.com/v1/models');
   });
 });

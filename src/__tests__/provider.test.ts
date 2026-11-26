@@ -98,9 +98,9 @@ describe('provider-env', () => {
       expect(env.OPPER_API_KEY).toBe('op-test');
     });
 
-    it('maps uberllm prefix to UBERLLM_API_KEY', () => {
-      const env = openCodeProviderEnv({ apiKey: 'ul-test' }, 'uberllm/deepseek/deepseek-v4.1-flash');
-      expect(env.UBERLLM_API_KEY).toBe('ul-test');
+    it('maps martllm prefix to MARTLLM_API_KEY', () => {
+      const env = openCodeProviderEnv({ apiKey: 'ul-test' }, 'martllm/deepseek/deepseek-v4.1-flash');
+      expect(env.MARTLLM_API_KEY).toBe('ul-test');
     });
 
     it('maps baseUrl to OPENAI_BASE_URL', () => {
@@ -384,12 +384,12 @@ describe('provider-presets', () => {
     expect(config!.apiKey).toBe('${OPPER_API_KEY}');
   });
 
-  it('createProviderFromPreset returns config for uberllm preset', () => {
-    const config = createProviderFromPreset('uberllm');
+  it('createProviderFromPreset returns config for martllm preset', () => {
+    const config = createProviderFromPreset('martllm');
     expect(config).toBeDefined();
-    expect(config!.baseUrl).toBe('https://api.uberllm.dev/v1');
+    expect(config!.baseUrl).toBe('https://api.martllm.com/v1');
     expect(config!.model).toBe('anthropic/claude-sonnet-4.6');
-    expect(config!.apiKey).toBe('${UBERLLM_API_KEY}');
+    expect(config!.apiKey).toBe('${MARTLLM_API_KEY}');
   });
 
   it('createProviderFromPreset returns undefined for unknown preset', () => {
