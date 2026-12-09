@@ -354,10 +354,10 @@ describe('provider-presets', () => {
 
   it('lists only the current MiniMax models', () => {
     const preset = providerPresets.find((p) => p.name === 'minimax');
-    expect(preset!.availableModels).toEqual(['MiniMax-M3.1-Flash', 'MiniMax-M3']);
+    expect(preset!.availableModels).toEqual(['MiniMax-M3.1-Flash', 'MiniMax-M4', 'MiniMax-M3']);
   });
 
-  it.each(['MiniMax-M3', 'custom-model'])('preserves the MiniMax model override %s', (model) => {
+  it.each(['MiniMax-M4', 'MiniMax-M3', 'custom-model'])('preserves the MiniMax model override %s', (model) => {
     const config = createProviderFromPreset('minimax', 'my-key', model);
     expect(config!.model).toBe(model);
     expect(config!.apiKey).toBe('my-key');

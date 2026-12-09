@@ -39,7 +39,7 @@ export const providerPresets: ProviderPreset[] = [
     displayName: 'MiniMax',
     baseUrl: 'https://api.minimax.io/v1',
     defaultModel: 'MiniMax-M3.1-Flash',
-    availableModels: ['MiniMax-M3.1-Flash', 'MiniMax-M3'],
+    availableModels: ['MiniMax-M3.1-Flash', 'MiniMax-M4', 'MiniMax-M3'],
     apiKeyEnvVar: 'MINIMAX_API_KEY',
     description: 'MiniMax API (OpenAI-compatible). Global endpoint api.minimax.io; China endpoint api.minimaxi.com.',
   },
