@@ -15,6 +15,7 @@ const OPENCODE_PROVIDER_ENV: Record<string, string> = {
   openrouter: 'OPENROUTER_API_KEY',
   requesty: 'REQUESTY_API_KEY',
   opper: 'OPPER_API_KEY',
+  trustedrouter: 'TRUSTEDROUTER_API_KEY',
   google: 'GOOGLE_GENERATIVE_AI_API_KEY',
   'amazon-bedrock': 'AWS_ACCESS_KEY_ID',
   mistral: 'MISTRAL_API_KEY',
@@ -476,6 +477,22 @@ export class OpenCodeEngine implements AgentEngine {
         const data = (await resp.json()) as { models?: Array<{ model: string; type?: string; pooled?: boolean }> };
         const ids = data.models?.filter((m) => m.pooled && m.type === 'llm').map((m) => `opper/${m.model}`);
         if (ids?.length) return [...new Set(ids)].sort();
+      } catch {
+        /* fallback to CLI */
+      }
+    }
+    // TrustedRouter: public catalogue, no auth needed. It also lists image, audio and embedding models, so keep
+    // the ones that output text. IDs are returned with the `trustedrouter/` prefix so they can be passed to /model as-is.
+    if (provider === 'trustedrouter') {
+      try {
+        const resp = await fetch('https://api.trustedrouter.com/v1/models', { signal: AbortSignal.timeout(10_000) });
+        const data = (await resp.json()) as {
+          data?: Array<{ id: string; architecture?: { output_modalities?: string[] } }>;
+        };
+        const ids = data.data
+          ?.filter((m) => m.architecture?.output_modalities?.includes('text') ?? true)
+          .map((m) => `trustedrouter/${m.id}`);
+        if (ids?.length) return ids.sort();
       } catch {
         /* fallback to CLI */
       }
