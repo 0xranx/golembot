@@ -76,6 +76,14 @@ export const providerPresets: ProviderPreset[] = [
     description: 'Opper EU-hosted AI gateway (700+ models). One base URL for OpenAI and Anthropic clients.',
   },
   {
+    name: 'trustedrouter',
+    displayName: 'TrustedRouter',
+    baseUrl: 'https://api.trustedrouter.com/v1',
+    defaultModel: 'anthropic/claude-sonnet-5.5',
+    apiKeyEnvVar: 'TRUSTEDROUTER_API_KEY',
+    description: 'TrustedRouter encrypted LLM gateway (OpenAI-compatible)',
+  },
+  {
     name: 'siliconflow',
     displayName: 'SiliconFlow',
     baseUrl: 'https://api.siliconflow.cn/v1',

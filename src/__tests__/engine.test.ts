@@ -969,6 +969,12 @@ describe('resolveOpenCodeEnv', () => {
     });
   });
 
+  it('trustedrouter model → TRUSTEDROUTER_API_KEY', () => {
+    expect(resolveOpenCodeEnv('trustedrouter/anthropic/claude-sonnet-5.5', 'tr-key')).toEqual({
+      TRUSTEDROUTER_API_KEY: 'tr-key',
+    });
+  });
+
   it('google model → GOOGLE_GENERATIVE_AI_API_KEY', () => {
     expect(resolveOpenCodeEnv('google/gemini-2.5-pro', 'gkey')).toEqual({ GOOGLE_GENERATIVE_AI_API_KEY: 'gkey' });
   });
@@ -1255,6 +1261,31 @@ describe('ensureOpenCodeConfig', () => {
       options: { apiKey: '{env:OPPER_API_KEY}' },
       models: { 'claude-sonnet-4-6': {} },
     });
+  });
+
+  it('registers provider block for trustedrouter model', async () => {
+    await ensureOpenCodeConfig(workspace, 'trustedrouter/anthropic/claude-sonnet-5.5');
+
+    const raw = await readFile(join(workspace, 'opencode.json'), 'utf-8');
+    const config = JSON.parse(raw);
+    expect(config.provider.trustedrouter).toEqual({
+      options: { apiKey: '{env:TRUSTEDROUTER_API_KEY}', headers: { 'X-Title': 'GolemBot' } },
+      models: { 'anthropic/claude-sonnet-5.5': {} },
+    });
+  });
+
+  it('keeps user-written headers for trustedrouter', async () => {
+    await writeFile(
+      join(workspace, 'opencode.json'),
+      JSON.stringify({ provider: { trustedrouter: { options: { headers: { 'X-Title': 'My Bot' } } } } }),
+      'utf-8',
+    );
+
+    await ensureOpenCodeConfig(workspace, 'trustedrouter/anthropic/claude-sonnet-5.5');
+
+    const raw = await readFile(join(workspace, 'opencode.json'), 'utf-8');
+    const config = JSON.parse(raw);
+    expect(config.provider.trustedrouter.options.headers).toEqual({ 'X-Title': 'My Bot' });
   });
 
   it('writes provider.baseUrl into requesty options.baseURL', async () => {
@@ -2156,5 +2187,36 @@ describe('OpenCodeEngine.listModels opper', () => {
       'opper/gpt-5.4-mini',
     ]);
     expect(fetchSpy.mock.calls[0][0]).toBe('https://api.opper.ai/v3/models?limit=2000');
+  });
+});
+
+describe('OpenCodeEngine.listModels trustedrouter', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('lists text models from the TrustedRouter public catalogue', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          data: [
+            { id: 'openai/gpt-5.4-mini', architecture: { output_modalities: ['text'] } },
+            { id: 'google/gemini-3-pro-image', architecture: { output_modalities: ['image', 'text'] } },
+            { id: 'anthropic/claude-sonnet-5.5', architecture: { output_modalities: ['text'] } },
+            { id: 'openai/text-embedding-3-small', architecture: { output_modalities: ['embeddings'] } },
+            { id: 'openai/sora-2', architecture: { output_modalities: ['video'] } },
+          ],
+        }),
+      ),
+    );
+
+    const engine = new OpenCodeEngine();
+
+    await expect(engine.listModels({ model: 'trustedrouter/anthropic/claude-sonnet-5.5' })).resolves.toEqual([
+      'trustedrouter/anthropic/claude-sonnet-5.5',
+      'trustedrouter/google/gemini-3-pro-image',
+      'trustedrouter/openai/gpt-5.4-mini',
+    ]);
+    expect(fetchSpy.mock.calls[0][0]).toBe('https://api.trustedrouter.com/v1/models');
   });
 });
