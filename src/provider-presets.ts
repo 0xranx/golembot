@@ -79,7 +79,7 @@ export const providerPresets: ProviderPreset[] = [
     name: 'martllm',
     displayName: 'MartLLM',
     baseUrl: 'https://api.martllm.com/v1',
-    defaultModel: 'anthropic/claude-sonnet-4.6',
+    defaultModel: 'z-ai/glm-5.3',
     apiKeyEnvVar: 'MARTLLM_API_KEY',
     description: 'MartLLM gateway (OpenAI-compatible). Anthropic-compatible base: https://api.martllm.com.',
   },

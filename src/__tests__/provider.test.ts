@@ -388,7 +388,7 @@ describe('provider-presets', () => {
     const config = createProviderFromPreset('martllm');
     expect(config).toBeDefined();
     expect(config!.baseUrl).toBe('https://api.martllm.com/v1');
-    expect(config!.model).toBe('anthropic/claude-sonnet-4.6');
+    expect(config!.model).toBe('z-ai/glm-5.3');
     expect(config!.apiKey).toBe('${MARTLLM_API_KEY}');
   });
 

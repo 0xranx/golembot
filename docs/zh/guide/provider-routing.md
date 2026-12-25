@@ -202,7 +202,7 @@ provider:
   model: "martllm/deepseek/deepseek-v4.1-flash"
 ```
 
-同一个 Key 也可通过 MartLLM 的 Anthropic 兼容接口用于 Claude Code：配置 `baseUrl: "https://api.martllm.com"`（不带 `/v1`），模型如 `model: "anthropic/claude-sonnet-4.6"`。
+同一个 Key 也可通过 MartLLM 的 Anthropic 兼容接口用于 Claude Code：配置 `baseUrl: "https://api.martllm.com"`（不带 `/v1`），并选择一个支持工具调用的 MartLLM 对话模型，如 `model: "z-ai/glm-5.3"`。MartLLM 不提供 Claude 和 OpenAI GPT 对话模型；GolemBot 会把 Claude Code 的所有模型变量都设为 `provider.model`，因此 Claude Code 会使用你指定的模型。
 
 ### 案例 4：Claude Code + MiniMax（Anthropic 兼容 Provider）
 

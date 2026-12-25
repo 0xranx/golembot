@@ -202,7 +202,7 @@ provider:
   model: "martllm/deepseek/deepseek-v4.1-flash"
 ```
 
-The same key works for Claude Code through MartLLM's Anthropic-compatible endpoint: use `baseUrl: "https://api.martllm.com"` (without `/v1`) and a model such as `model: "anthropic/claude-sonnet-4.6"`.
+The same key works for Claude Code through MartLLM's Anthropic-compatible endpoint: use `baseUrl: "https://api.martllm.com"` (without `/v1`) and a MartLLM chat model that can call tools, such as `model: "z-ai/glm-5.3"`. MartLLM does not serve Claude or OpenAI GPT chat models; GolemBot sets every Claude Code model variable to `provider.model`, so Claude Code runs on the model you name.
 
 ### Case 4: Claude Code + MiniMax (Anthropic-Compatible Provider)
 

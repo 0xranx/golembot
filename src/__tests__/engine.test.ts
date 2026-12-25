@@ -2205,7 +2205,7 @@ describe('OpenCodeEngine.listModels martllm', () => {
         JSON.stringify({
           data: [
             { id: 'deepseek/deepseek-v4.1-flash', available: true },
-            { id: 'anthropic/claude-sonnet-4.6', available: true },
+            { id: 'z-ai/glm-5.3', available: true },
             { id: 'example/retired-model', available: false },
           ],
         }),
@@ -2215,8 +2215,8 @@ describe('OpenCodeEngine.listModels martllm', () => {
     const engine = new OpenCodeEngine();
 
     await expect(engine.listModels({ model: 'martllm/deepseek/deepseek-v4.1-flash' })).resolves.toEqual([
-      'martllm/anthropic/claude-sonnet-4.6',
       'martllm/deepseek/deepseek-v4.1-flash',
+      'martllm/z-ai/glm-5.3',
     ]);
     expect(fetchSpy.mock.calls[0][0]).toBe('https://api.martllm.com/v1/models');
   });
