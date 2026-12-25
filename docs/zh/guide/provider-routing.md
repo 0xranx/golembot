@@ -193,7 +193,7 @@ provider:
 
 同一个 Opper Base URL 也提供 Anthropic Messages API，Claude Code 可以直接使用，配置 `model: "claude-sonnet-4-6"` 即可。
 
-TrustedRouter 用法相同，前缀为 `trustedrouter`（在 https://trustedrouter.com/console/api-keys 获取 Key）。前缀后可使用 https://api.trustedrouter.com/v1/models 中的任意模型 ID：
+TrustedRouter 用法相同，前缀为 `trustedrouter`（在 https://trustedrouter.com/console/api-keys?utm_source=golembot 获取 Key）。前缀后可使用 https://api.trustedrouter.com/v1/models 中的任意模型 ID：
 
 ```yaml
 provider:

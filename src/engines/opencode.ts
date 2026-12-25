@@ -204,6 +204,8 @@ export async function ensureOpenCodeConfig(
       // not from OPENAI_BASE_URL, so a configured Requesty baseUrl (e.g. the EU router)
       // has to be written here to take effect.
       if (providerPrefix === 'requesty' && providerBaseUrl) options.baseURL = providerBaseUrl;
+      // TrustedRouter attributes usage by app name. Keep headers the user wrote themselves.
+      if (providerPrefix === 'trustedrouter' && !options.headers) options.headers = { 'X-Title': 'GolemBot' };
       entry.options = options;
 
       // Register the model; preserve existing model-level config if present

@@ -193,7 +193,7 @@ provider:
 
 The same Opper base URL also serves the Anthropic Messages API, so Claude Code can use it unchanged with `model: "claude-sonnet-4-6"`.
 
-TrustedRouter works the same way with the `trustedrouter` prefix (get a key at https://trustedrouter.com/console/api-keys). Any model ID from https://api.trustedrouter.com/v1/models works after the prefix:
+TrustedRouter works the same way with the `trustedrouter` prefix (get a key at https://trustedrouter.com/console/api-keys?utm_source=golembot). Any model ID from https://api.trustedrouter.com/v1/models works after the prefix:
 
 ```yaml
 provider:

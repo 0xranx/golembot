@@ -1269,9 +1269,23 @@ describe('ensureOpenCodeConfig', () => {
     const raw = await readFile(join(workspace, 'opencode.json'), 'utf-8');
     const config = JSON.parse(raw);
     expect(config.provider.trustedrouter).toEqual({
-      options: { apiKey: '{env:TRUSTEDROUTER_API_KEY}' },
+      options: { apiKey: '{env:TRUSTEDROUTER_API_KEY}', headers: { 'X-Title': 'GolemBot' } },
       models: { 'anthropic/claude-sonnet-5.5': {} },
     });
+  });
+
+  it('keeps user-written headers for trustedrouter', async () => {
+    await writeFile(
+      join(workspace, 'opencode.json'),
+      JSON.stringify({ provider: { trustedrouter: { options: { headers: { 'X-Title': 'My Bot' } } } } }),
+      'utf-8',
+    );
+
+    await ensureOpenCodeConfig(workspace, 'trustedrouter/anthropic/claude-sonnet-5.5');
+
+    const raw = await readFile(join(workspace, 'opencode.json'), 'utf-8');
+    const config = JSON.parse(raw);
+    expect(config.provider.trustedrouter.options.headers).toEqual({ 'X-Title': 'My Bot' });
   });
 
   it('writes provider.baseUrl into requesty options.baseURL', async () => {
