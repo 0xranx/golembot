@@ -193,6 +193,17 @@ provider:
 
 同一个 Opper Base URL 也提供 Anthropic Messages API，Claude Code 可以直接使用，配置 `model: "claude-sonnet-4-6"` 即可。
 
+MartLLM 用法相同，前缀为 `martllm`（在 https://martllm.com/signup 获取 Key）。它不在 models.dev 中，GolemBot 会在 `opencode.json` 中将其写为自定义 OpenAI 兼容 Provider：
+
+```yaml
+provider:
+  baseUrl: "https://api.martllm.com/v1"
+  apiKey: "${MARTLLM_API_KEY}"
+  model: "martllm/deepseek/deepseek-v4.1-flash"
+```
+
+同一个 Key 也可通过 MartLLM 的 Anthropic 兼容接口用于 Claude Code：配置 `baseUrl: "https://api.martllm.com"`（不带 `/v1`），并选择一个支持工具调用的 MartLLM 对话模型，如 `model: "z-ai/glm-5.3"`。MartLLM 不提供 Claude 和 OpenAI GPT 对话模型；GolemBot 会把 Claude Code 的所有模型变量都设为 `provider.model`，因此 Claude Code 会使用你指定的模型。
+
 ### 案例 4：Claude Code + MiniMax（Anthropic 兼容 Provider）
 
 ```yaml
