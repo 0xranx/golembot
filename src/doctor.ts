@@ -90,6 +90,7 @@ export async function runDoctor(dir: string): Promise<void> {
       'CURSOR_API_KEY',
       'OPENROUTER_API_KEY',
       'REQUESTY_API_KEY',
+      'INFRON_API_KEY',
       'OPPER_API_KEY',
       'OPENAI_API_KEY',
     ];

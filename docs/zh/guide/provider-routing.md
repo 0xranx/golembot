@@ -182,6 +182,15 @@ provider:
   model: "requesty/openai/gpt-4o-mini"
 ```
 
+[Infron](https://infron.ai/docs/frameworks-and-integrations/opencode) 在 OpenCode 中使用 `infronai/` 前缀。后面的 `openai/gpt-4o-mini` 是发给网关的完整模型 ID。GolemBot 在 `opencode.json` 中写入环境变量引用，密钥保留在环境中。
+
+```yaml
+provider:
+  baseUrl: "https://llm.onerouter.pro/v1"
+  apiKey: "${INFRON_API_KEY}"
+  model: "infronai/openai/gpt-4o-mini"
+```
+
 Opper 用法相同，前缀为 `opper`（在 https://platform.opper.ai 获取 Key）：
 
 ```yaml

@@ -263,6 +263,7 @@ OpenCode 支持 75+ LLM 提供商；认证方式取决于选择的提供商：
 | Google | `GOOGLE_GENERATIVE_AI_API_KEY` | `google/gemini-2.5-pro` |
 | OpenRouter | `OPENROUTER_API_KEY` | `openrouter/anthropic/claude-sonnet-4-5` |
 | Requesty | `REQUESTY_API_KEY` | `requesty/openai/gpt-4o-mini` |
+| Infron | `INFRON_API_KEY` | `infronai/openai/gpt-4o-mini` |
 | Opper | `OPPER_API_KEY` | `opper/claude-sonnet-4-6` |
 | Amazon Bedrock | `AWS_*` 系列 | `amazon-bedrock/...` |
 

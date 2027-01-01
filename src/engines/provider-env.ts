@@ -60,6 +60,7 @@ const OPENCODE_PROVIDER_ENV: Record<string, string> = {
   openai: 'OPENAI_API_KEY',
   openrouter: 'OPENROUTER_API_KEY',
   requesty: 'REQUESTY_API_KEY',
+  infronai: 'INFRON_API_KEY',
   opper: 'OPPER_API_KEY',
   google: 'GOOGLE_GENERATIVE_AI_API_KEY',
   'amazon-bedrock': 'AWS_ACCESS_KEY_ID',
@@ -77,6 +78,6 @@ export function openCodeProviderEnv(provider: ProviderConfig, model?: string): P
       OPENCODE_PROVIDER_ENV[providerPrefix] || `${providerPrefix.toUpperCase().replace(/-/g, '_')}_API_KEY`;
     env[envVar] = provider.apiKey;
   }
-  if (provider.baseUrl) env.OPENAI_BASE_URL = provider.baseUrl;
+  if (provider.baseUrl && !model?.startsWith('infronai/')) env.OPENAI_BASE_URL = provider.baseUrl;
   return env;
 }
