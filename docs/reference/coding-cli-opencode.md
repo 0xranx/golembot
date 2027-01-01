@@ -263,6 +263,7 @@ OpenCode supports 75+ LLM Providers; the authentication method depends on the ch
 | Google | `GOOGLE_GENERATIVE_AI_API_KEY` | `google/gemini-2.5-pro` |
 | OpenRouter | `OPENROUTER_API_KEY` | `openrouter/anthropic/claude-sonnet-4-5` |
 | Requesty | `REQUESTY_API_KEY` | `requesty/openai/gpt-4o-mini` |
+| Infron | `INFRON_API_KEY` | `infronai/openai/gpt-4o-mini` |
 | Opper | `OPPER_API_KEY` | `opper/claude-sonnet-4-6` |
 | Amazon Bedrock | `AWS_*` series | `amazon-bedrock/...` |
 

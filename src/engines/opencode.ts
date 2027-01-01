@@ -14,6 +14,7 @@ const OPENCODE_PROVIDER_ENV: Record<string, string> = {
   openai: 'OPENAI_API_KEY',
   openrouter: 'OPENROUTER_API_KEY',
   requesty: 'REQUESTY_API_KEY',
+  infronai: 'INFRON_API_KEY',
   opper: 'OPPER_API_KEY',
   google: 'GOOGLE_GENERATIVE_AI_API_KEY',
   'amazon-bedrock': 'AWS_ACCESS_KEY_ID',
@@ -203,6 +204,11 @@ export async function ensureOpenCodeConfig(
       // not from OPENAI_BASE_URL, so a configured Requesty baseUrl (e.g. the EU router)
       // has to be written here to take effect.
       if (providerPrefix === 'requesty' && providerBaseUrl) options.baseURL = providerBaseUrl;
+      if (providerPrefix === 'infronai') {
+        entry.npm ??= '@ai-sdk/openai-compatible';
+        entry.name ??= 'Infron';
+        options.baseURL ??= providerBaseUrl || 'https://llm.onerouter.pro/v1';
+      }
       entry.options = options;
 
       // Register the model; preserve existing model-level config if present
@@ -466,6 +472,36 @@ export class OpenCodeEngine implements AgentEngine {
         } catch {
           /* try next endpoint */
         }
+      }
+    }
+    if (provider === 'infronai') {
+      try {
+        const resp = await fetch('https://llm.onerouter.pro/v1/models', { signal: AbortSignal.timeout(10_000) });
+        if (resp.ok) {
+          const data = (await resp.json()) as {
+            data?: Array<{
+              id: string;
+              category_type: string;
+              deprecated?: boolean;
+              is_display_only?: boolean;
+              supported_endpoint_types?: string[];
+            }>;
+          };
+          const ids = data.data
+            ?.filter(
+              (m) =>
+                typeof m.id === 'string' &&
+                m.id.trim() &&
+                m.category_type === 'LLM' &&
+                !m.deprecated &&
+                !m.is_display_only &&
+                m.supported_endpoint_types?.includes('openai'),
+            )
+            .map((m) => `infronai/${m.id}`);
+          if (ids?.length) return [...new Set(ids)].sort();
+        }
+      } catch {
+        /* fallback to CLI */
       }
     }
     // Opper: public catalogue, no auth needed. Only pooled chat models (a pool is every route serving

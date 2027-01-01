@@ -1235,6 +1235,29 @@ describe('ensureOpenCodeConfig', () => {
     });
   });
 
+  it('registers Infron as a custom chat provider with an environment reference', async () => {
+    const model = 'infronai/openai/gpt-4o-mini';
+    await ensureOpenCodeConfig(workspace, model);
+    const config = JSON.parse(await readFile(join(workspace, 'opencode.json'), 'utf-8'));
+    expect(config.provider.infronai).toEqual({
+      npm: '@ai-sdk/openai-compatible',
+      name: 'Infron',
+      options: { baseURL: 'https://llm.onerouter.pro/v1', apiKey: '{env:INFRON_API_KEY}' },
+      models: { 'openai/gpt-4o-mini': {} },
+    });
+    expect(resolveOpenCodeEnv(model, 'key')).toEqual({ INFRON_API_KEY: 'key' });
+  });
+
+  it('preserves user-authored Infron settings while registering a second model', async () => {
+    const path = join(workspace, 'opencode.json');
+    const options = { baseURL: 'https://proxy.example/v1', apiKey: '{env:TEAM_KEY}' };
+    const provider = { name: 'Team', npm: 'custom-sdk', options, models: { 'vendor/a': { name: 'A' } } };
+    await writeFile(path, JSON.stringify({ provider: { infronai: provider } }));
+    await ensureOpenCodeConfig(workspace, 'infronai/vendor/b', undefined, 'https://llm.onerouter.pro/v1');
+    const config = JSON.parse(await readFile(path, 'utf-8'));
+    expect(config.provider.infronai).toEqual({ ...provider, models: { ...provider.models, 'vendor/b': {} } });
+  });
+
   it('registers provider block for requesty model', async () => {
     await ensureOpenCodeConfig(workspace, 'requesty/openai/gpt-4o-mini');
 
@@ -2084,6 +2107,36 @@ describe('CodexEngine.listModels local model cache', () => {
       'gpt-5.1-codex-max',
       'codex-mini-latest',
     ]);
+  });
+});
+
+describe('OpenCodeEngine.listModels infronai', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('returns distinct active chat IDs, qualified for /model, without sending a key', async () => {
+    const chat = { category_type: 'LLM', supported_endpoint_types: ['openai'] };
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      Response.json({
+        data: [
+          { ...chat, id: 'z/vendor' },
+          { ...chat, id: 'openai/gpt-4o-mini' },
+          { ...chat, id: 'openai/gpt-4o-mini' },
+          { ...chat, id: 'hidden', is_display_only: true },
+          { ...chat, id: 'old', deprecated: true },
+          { ...chat, id: 'image', category_type: 'Image' },
+          { ...chat, id: 'non-chat', supported_endpoint_types: ['anthropic'] },
+          { id: 'unknown' },
+        ],
+      }),
+    );
+    const engine = new OpenCodeEngine();
+    await expect(engine.listModels({ model: 'infronai/openai/gpt-4o-mini' })).resolves.toEqual([
+      'infronai/openai/gpt-4o-mini',
+      'infronai/z/vendor',
+    ]);
+    expect(fetchSpy).toHaveBeenCalledWith('https://llm.onerouter.pro/v1/models', { signal: expect.any(AbortSignal) });
   });
 });
 

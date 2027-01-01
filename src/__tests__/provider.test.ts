@@ -371,6 +371,18 @@ describe('provider-presets', () => {
     expect(config!.apiKey).toBe('${REQUESTY_API_KEY}');
   });
 
+  it('keeps Infron credentials scoped to OpenCode and preserves the upstream prefix', () => {
+    const config = createProviderFromPreset('infronai');
+    expect(config).toEqual({
+      apiKey: '${INFRON_API_KEY}',
+      baseUrl: 'https://llm.onerouter.pro/v1',
+      model: 'infronai/openai/gpt-4o-mini',
+    });
+    expect(openCodeProviderEnv({ ...config, apiKey: 'gateway-key' }, config?.model)).toEqual({
+      INFRON_API_KEY: 'gateway-key',
+    });
+  });
+
   it('createProviderFromPreset returns config for opper preset', () => {
     const config = createProviderFromPreset('opper');
     expect(config).toBeDefined();

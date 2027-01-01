@@ -68,6 +68,14 @@ export const providerPresets: ProviderPreset[] = [
     description: 'Requesty LLM gateway (OpenAI-compatible). EU endpoint router.eu.requesty.ai/v1.',
   },
   {
+    name: 'infronai',
+    displayName: 'Infron',
+    baseUrl: 'https://llm.onerouter.pro/v1',
+    defaultModel: 'infronai/openai/gpt-4o-mini',
+    apiKeyEnvVar: 'INFRON_API_KEY',
+    description: 'Infron via OpenCode. Keep both the infronai prefix and the upstream vendor in the model ID.',
+  },
+  {
     name: 'opper',
     displayName: 'Opper',
     baseUrl: 'https://api.opper.ai/v3/compat',

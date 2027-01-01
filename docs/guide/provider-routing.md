@@ -182,6 +182,15 @@ provider:
   model: "requesty/openai/gpt-4o-mini"
 ```
 
+For [Infron](https://infron.ai/docs/frameworks-and-integrations/opencode), `infronai/` selects the OpenCode provider. Keep `openai/gpt-4o-mini` intact after that prefix. GolemBot writes an environment reference to `opencode.json` so the key stays in the environment.
+
+```yaml
+provider:
+  baseUrl: "https://llm.onerouter.pro/v1"
+  apiKey: "${INFRON_API_KEY}"
+  model: "infronai/openai/gpt-4o-mini"
+```
+
 Opper works the same way with the `opper` prefix (get a key at https://platform.opper.ai):
 
 ```yaml
